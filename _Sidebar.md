@@ -1,5 +1,5 @@
 ## TIL
 
 <ul>
-    <li><a href="빌더 패턴, 잘 알고 쓰자!">빌더 패턴, 잘 알고 쓰자!</a></li>
+    <li><a href="member : team = N : M 관계 : (1)  teamSetting 연결테이블로 풀어보기">member : team = N : M 관계 : (1)  teamSetting 연결테이블로 풀어보기</a></li>
 </ul>
