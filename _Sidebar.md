@@ -1,5 +1,6 @@
 ## TIL
 
 <ul>
-<li><a href="member, team 의 다대다 관계 (1) teamSetting 연결테이블로 풀어보기">member : team = N : M 관계 ; (1) teamSetting 연결테이블로 풀어보기</a></li>
+    <li><a href="member, team 의 다대다 관계 (1) teamSetting 연결테이블로 풀어보기">member : team = N : M 관계 ; (1) teamSetting 연결테이블로 풀어보기</a></li>
+<li><a href="member, team 의 다대다 관계 (2) teamSetting으로 초대 관련 기능을 쉽게 구현">member : team = N : M 관계 ; (2) teamSetting으로 초대 관련 기능을 쉽게 구현</a></li>
 </ul>
