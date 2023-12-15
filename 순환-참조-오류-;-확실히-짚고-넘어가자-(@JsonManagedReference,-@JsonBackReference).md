@@ -169,7 +169,7 @@ public class Member extends BaseEntity {
 
 //...
 
-		@JsonIgnoreProperties({"teamSettingList"})
+    @JsonIgnoreProperties({"teamSettingList"})
     @OneToMany(mappedBy = "member", cascade = CascadeType.ALL)
     private List<TeamSetting> teamSettingList;
 
@@ -262,7 +262,9 @@ Spring boot에서 @ResponseBody를 선언하면 Object를 json상태로 변환�
   
 - @JsonManagedReference와 @JsonBackReference는 쌍으로 사용된다. 부모-자식 관계가 있는 두 엔티티 사이의 양방향 연관관계를 처리하는 데 사용.  
 - @JsonManagedReference는 일반적으로 직렬화를 관리하는 부모(Member, Team 내의 teamSettingList 필드)에 위치  
+  - 이 애너테이션이 지정된 엔티티는 JSON으로 직렬화될 때 참조된 엔티티까지 포함하여 직렬화  
 - @JsonBackReference는 일반적으로 직렬화가 제외되는 자식(TeamSetting 내의 Team team, Member member)에 위치  
+  - 이 애너테이션이 지정된 엔티티는 JSON으로 직렬화되지 않는다
   
 <br>  
   
