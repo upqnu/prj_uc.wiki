@@ -17,7 +17,7 @@
   
 ---
   
-그런데 연관관계의 주인에 대한 개념이 혼란스러웠다. 처음 배웠을 때도 혼란스러웠고, 프로젝트에서 연결 테이블을 설정할 때도 혼란스러웠다. 그래서 구글링, AI를 돌려보고 의심을 품었던 부분을 정리해서 인프런 - 김영한님 강의에 질문을 올렸는데 김영한님이 답을 주셨다. ([[https://www.inflearn.com/questions/1069448/연관관계의-주인-답변을-부탁드립니다](https://www.inflearn.com/questions/1069448/%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84%EC%9D%98-%EC%A3%BC%EC%9D%B8-%EB%8B%B5%EB%B3%80%EC%9D%84-%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4)](https://www.inflearn.com/questions/1069448/%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84%EC%9D%98-%EC%A3%BC%EC%9D%B8-%EB%8B%B5%EB%B3%80%EC%9D%84-%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4))
+그런데 연관관계의 주인에 대한 개념이 혼란스러웠다. 처음 배웠을 때도 혼란스러웠고, 프로젝트에서 연결 테이블을 설정할 때도 혼란스러웠다. 그래서 구글링, AI를 돌려보고 의심을 품었던 부분을 정리해서 인프런 - 김영한님 강의에 질문을 올렸는데 [김영한님이 답을 주셨다.](https://www.inflearn.com/questions/1069448/%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84%EC%9D%98-%EC%A3%BC%EC%9D%B8-%EB%8B%B5%EB%B3%80%EC%9D%84-%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4)
   
 답변이 아주 명쾌했기에 그대로 옮겨보겠다.
   
