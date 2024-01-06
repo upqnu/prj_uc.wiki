@@ -1,4 +1,4 @@
-이 TIL 내용 중 계속 반복되는 TeamSetting 엔티티는 사실 N:M 양방향 참조관계인 Member, Team 엔티티(테이블)의 연결테이블이다. 더 자세한 내용이 궁금하면 아래를 클릭 : https://github.com/upqnu/prj_uc/wiki/member,%20team%20%EC%9D%98%20%EB%8B%A4%EB%8C%80%EB%8B%A4%20%EA%B4%80%EA%B3%84%20(1)%20teamSetting%20%EC%97%B0%EA%B2%B0%ED%85%8C%EC%9D%B4%EB%B8%94%EB%A1%9C%20%ED%92%80%EC%96%B4%EB%B3%B4%EA%B8%B0
+이 TIL 내용 중 계속 반복되는 TeamSetting 엔티티는 사실 N:M 양방향 참조관계인 Member, Team 엔티티(테이블)의 연결테이블이다. 더 자세한 내용이 궁금하면 [아래를 클릭](https://github.com/upqnu/prj_uc/wiki/member,%20team%20%EC%9D%98%20%EB%8B%A4%EB%8C%80%EB%8B%A4%20%EA%B4%80%EA%B3%84%20(1)%20teamSetting%20%EC%97%B0%EA%B2%B0%ED%85%8C%EC%9D%B4%EB%B8%94%EB%A1%9C%20%ED%92%80%EC%96%B4%EB%B3%B4%EA%B8%B0)
 
 ---
 
