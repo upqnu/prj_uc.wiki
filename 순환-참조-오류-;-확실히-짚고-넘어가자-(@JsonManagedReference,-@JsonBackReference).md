@@ -2,8 +2,11 @@
 
 ---
 
-팀 정보를 조회하는 비즈니스 로직을 구현한 아래 getTeam 메서드를 실행하면 순환 참조 오류가 발생한다.
+팀 정보를 조회하는 비즈니스 로직을 구현한 아래 getTeam 메서드를 실행하면 순환 참조 오류가 발생한다.  
   
+<details>
+<summary>getTeam 메서드</summary>
+
 ```java
 @Transactional
 public TeamSetting getTeam(Long teamId) {
@@ -44,6 +47,9 @@ public TeamSetting getTeam(Long teamId) {
     return null;
 }
 ```
+
+</details>
+<br>
   
 에러 메시지는 아래와 같다.
 
@@ -65,17 +71,17 @@ java.lang.StackOverflowError: null
 `으아! [[pp.rsmmm.domain.teamsetting.entity.TeamSetting@4281f470, pp.rsmmm.domain.teamsetting.entity.TeamSetting@3c89eaf2]]`
 ```
   
-  
 따라서 2개의 로그 아래에 위차한 for문의 내부에서 에러를 내는 것으로 추정할 수 있다. 사싷 getTeam 메서드의 목적은 여러 개일 수 있는 teamSettingsOfMember 중에서 existsTeam가 포함되어 있으면 for문 내부를 수행하는 것이다.
   
 ---
   
-<br>
-  
 ### 시도 1. 지연로딩 : 'fetch = FetchType.LAZY' 추가? 실패!
   
 TeamSetting 엔티티에 Member member 필드에 선언된 @ManyToOne에 'fetch = FetchType.LAZY' 속성을 추가해보았다.
-   
+  
+<details>
+<summary>지연로딩 선언</summary>
+
 ```java
 @ToString(exclude = "member")
 @Getter
@@ -108,13 +114,20 @@ public class TeamSetting extends BaseEntity {
 
 }
 ```
+
+</details>  
   
 하지만 순환 참조 오류가 동일하게 발행하였다. 지연 로딩은 연관된 엔티티를 즉시 로딩하지 않고, 해당 엔티티가 실제로 사용될 때 로딩하는 방식이다. 지연로딩 또는 즉시로딩 여부는 서로가 서로를 끊임 없이, 집착 쩔게 참조하는 순환 참조와 별 상관이 없었던 것이다. 왜 나는 아무런 뇌의 작용을 거치지 않고 지연로딩을 추가한거지? 어쨌든 이 방식은 실패.
   
 <br>
   
+---
+  
 ### 시도 2. cascade = cascadeType.ALL로 입력? 실패!
   
+<details>
+<summary>cascadeType.ALL 하위 엔티티에 적용</summary>
+
 ```java
 @Getter
 @Entity
@@ -129,6 +142,11 @@ public class TeamSetting extends BaseEntity {
 
 //...
 ```
+</details>
+  
+<br>
+<details>
+<summary>cascadeType.ALL 상위 엔티티에 적용</summary>
   
 ```java
 @Getter
@@ -143,6 +161,7 @@ public class Member extends BaseEntity {
 
 }
 ```
+</details>
   
 역시 동일한 순환 참조 오류가 나타난다. 사실 Member:TeamSetting = N:1 의 양방향 관계이므로 부모 엔티티인 Member의 모든 변경사항이 자식 엔티티인 TeamSetting에 적용되도록 하면 된다는 생각이었다. 이 역시 뇌를 거치지 않은 나의 잡생각이었던 것이다.
   
@@ -159,8 +178,13 @@ public class Member extends BaseEntity {
   
 <br>
   
+---
+    
 ### 시도 3. @JsonIgnoreProperties, @JsonIgnore 사용? 실패! (적어도 내 코드에서는 순환 참조를 막는 방법은 아니었다)
   
+<details>
+<summary>@JsonIgnoreProperties</summary>
+
 ```java
 @Getter
 @Entity
@@ -176,6 +200,8 @@ public class Member extends BaseEntity {
 }
 ```
   
+</details>
+  
 구글링 결과 @JsonIgnoreProperties는 클래스 레벨에서 적용되어 클래스의 여러 프로퍼티를 한 번에 무시, @JsonIgnore는 필드나 메서드 레벨에서 적용되어 특정 프로퍼티를 무시하는데 사용된다. 이 2개의 어노테이션을 적절히 사용하여 순환 참조 에러가 발생되지 않는 많은 예가 구글링으로 검색되었지만, 내 코드에서는 계속 에러가 발생했다.
   
 사실 이 2개의 어노테이션을 순환참조 에러 해결에 가급적 사용하지 말라는 내용의 블로그 글도 몇 개 볼 수 있었다. 그 이유는 (구글링으로 찾은 블로그 글들에서의 설명이 이해가 어려워서 그 내용을 그대로 chatGPT에서 이해하기 쉽게 풀어서 설명하라고 했더니 아래와 같이 대답)
@@ -184,6 +210,8 @@ public class Member extends BaseEntity {
 - 순환참조 문제의 본질 - 객체간의 관계 설정에 대한 문제를 해결하지는 못한다. 객체간의 참조 구조가 복잡할 때 순환참조 문제가 발생한다면 객체 설계를 재고할 수도 있다.
   
 <br>
+  
+---
   
 ### 시도 4. @JsonManagedReference, @JsonBackReference 사용! 성공!
   
